@@ -28,7 +28,12 @@ static void screenSaverCallback(TimerHandle_t xTimer)    {
 LilyGo::LilyGo() {
     // Constructor implementation
     pinMode(LED_BUILTIN, OUTPUT);
+#if defined(BOARD_TTGO)
     pinMode(14, OUTPUT);
+#endif
+#if defined(BOARD_HELTEC_V2)
+    pinMode(PIN_RST_OLED, OUTPUT);
+#endif
     rssi = -128;
 }
 
@@ -101,11 +106,15 @@ uint32_t LilyGo::getSerialNo() {
 float LilyGo::getBatVoltage()
 {
     float vBattOld = vBatt;
+#if defined(BOARD_TTGO)
     digitalWrite(14, HIGH);
+#endif
     delay(1);
     vBatt = (analogRead(PIN_BAT) / 4095.0 * 2 * 3.3 * voltageCalibrationFactor); 
                        // voltage divider 100k/100k, ADC ref 3.3V, calibration;
+#if defined(BOARD_TTGO)
     digitalWrite(14, LOW);
+#endif
     if(vBatt > 4.17)   // Simple threshold to detect charging state, adjust as needed
         isCharging = true;  
     else if(vBatt > vBattOld + 0.01)
@@ -325,6 +334,11 @@ void LilyGo::OLED_drawScreen(uint8_t screen, bool disableScreenSaver)
 
     switch (activeScreen) {
         case SCREEN_STARTUP:
+#if defined(BOARD_HELTEC_V2)
+            digitalWrite(PIN_RST_OLED, LOW);
+            delay(50);
+            digitalWrite(PIN_RST_OLED, HIGH);
+#endif
             display.init();
             display.flipScreenVertically();
             display.clear();
