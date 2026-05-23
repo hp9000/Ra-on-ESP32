@@ -13,15 +13,6 @@
 #include <driver/adc.h>
 #include "esp_adc_cal.h"
 
-#define PIN_MISO 19
-#define PIN_MOSI 27
-#define PIN_SCK  5
-#define PIN_CS   18
-#define PIN_RST  23
-#define SDA_OLED 21
-#define SCL_OLED 22
-#define PIN_BAT  35
-
 #define SX127x_FREQUENCY_STEP_SIZE   61.03515625 // in Hz (32 MHz / 2^19)
 
 SSD1306Wire  display(0x3c, SDA_OLED, SCL_OLED, GEOMETRY_128_64,I2C_TWO, 500000); 

@@ -4,9 +4,6 @@
 #include "scanner.h"
 #include "sys.h"
 
-#define PIN_DIO1 33
-#define PIN_DIO2 32
-
 extern "C" {
     void PIN_INT3_IRQHandler2(unsigned int bit);
 }
@@ -24,7 +21,7 @@ const size_t xTriggerLevel = 1;
 int i_cntr = 0,*hc=0;
 IRAM_ATTR void onDIO1Edge() {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-    uint8_t bit = (GPIO.in1.val /*>> (PIN_DIO2 - 32)*/) & 0x01;
+    uint8_t bit = digitalRead(PIN_DIO2);
 //    xTaskNotifyFromISR(xTaskSyncDet, bit, eSetValueWithOverwrite, &xHigherPriorityTaskWoken);
     xStreamBufferSendFromISR(xBitBuffer, &bit, 1, &xHigherPriorityTaskWoken);
     if (xHigherPriorityTaskWoken == pdTRUE) { portYIELD_FROM_ISR(); }
